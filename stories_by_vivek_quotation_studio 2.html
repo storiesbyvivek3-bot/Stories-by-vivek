@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stories by Vivek | Quotation Studio</title>
+<style>
+:root{--bg:#0c0c0d;--panel:#171719;--line:#302a20;--gold:#d7b46a;--muted:#a9a39a;--white:#f5f1e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif}
+header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#bdb3a0}
+.wrap{max-width:1120px;margin:30px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 5px}h1 span{color:var(--gold)}.sub{color:var(--muted);margin:0}
+button{border:1px solid var(--gold);background:var(--gold);color:#17130c;padding:11px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:var(--gold)}button.danger{border-color:#9b4d4d;color:#f1a4a4;background:transparent}button:disabled{opacity:.4}
+.tabs{display:flex;gap:8px;margin:24px 0 16px;flex-wrap:wrap}.tab{background:#171719;color:#c9c1b2;border:1px solid var(--line)}.tab.active{background:var(--gold);color:#17130c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{color:#d8cba9;font-size:12px}input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #484034;background:#101012;color:#fff;font:inherit}textarea{min-height:70px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted)}.client{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.client:last-child{border:0}.client strong{display:block}.pill{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+.hidden{display:none!important}.empty{text-align:center;padding:32px;color:var(--muted)}
+.quote-head{border-bottom:2px solid var(--gold);padding-bottom:16px;margin-bottom:18px}.quote-head h2{color:var(--gold);letter-spacing:2px;margin:0}.quote-head p{margin:2px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--gold);font-size:12px}td input{padding:8px;min-width:65px}.total{text-align:right;font-size:22px;color:var(--gold);font-weight:bold;margin-top:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.client{align-items:flex-start;flex-direction:column}.wrap{margin:20px auto}header{padding:16px}}
+@media print{body{background:white;color:#171717}.no-print,header,.tabs{display:none!important}.wrap{max-width:none;margin:0;padding:0}.card{background:white;color:#171717;border:0;padding:0}.quote-head p,.muted,label{color:#555}th{color:#8a672d}td,th{border-color:#ddd}input,textarea{border:0;background:white;color:#111;padding:2px}.total{color:#8a672d}}
+
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff!important;color:#24211b!important;font-family:Arial,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*{visibility:hidden}
+  #printQuote,#printQuote *{visibility:visible}
+  #printQuote{display:block!important;position:absolute;left:0;top:0;width:100%;padding:0;background:#fff;color:#24211b}
+  .print-topline{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b8944e;padding-bottom:13px}
+  .print-brand{font:700 23px Georgia,serif;letter-spacing:2.5px;color:#8a682e}
+  .print-tagline{font-size:8px;letter-spacing:2.4px;color:#777064;margin-top:5px}
+  .print-mark{width:42px;height:42px;border:1.5px solid #b8944e;border-radius:50%;display:grid;place-items:center;color:#8a682e;font:italic 19px Georgia,serif}
+  .print-title-row{display:flex;justify-content:space-between;align-items:end;margin:27px 0 20px}
+  .print-eyebrow{font-size:8px;letter-spacing:2px;color:#9a783b;font-weight:bold}
+  #printQuote h1{font:30px Georgia,serif;color:#29251e;margin:5px 0 0}
+  .print-ref{text-align:right;font-size:9px;color:#70695e;display:grid;gap:5px}
+  .print-ref b{color:#8a682e;font-size:11px}
+  .print-client-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f7f4ed;border:1px solid #e8dfce;padding:15px;margin-bottom:22px}
+  .print-client-grid>div{display:grid;gap:5px;min-width:0}
+  .print-label{font-size:8px;letter-spacing:1.5px;color:#98753a;font-weight:bold}
+  .print-client-grid strong{font:18px Georgia,serif;color:#28241d}
+  .print-client-grid span:not(.print-label){font-size:10px;color:#615b51;overflow-wrap:anywhere}
+  .print-table{width:100%;border-collapse:collapse;margin:0;font-size:10px}
+  .print-table th{background:#29251e;color:#f4e7c9;text-align:left;padding:10px 8px;font-size:8px;letter-spacing:1px}
+  .print-table td{padding:11px 8px;border-bottom:1px solid #e7e0d4;color:#302c25}
+  .print-table th:nth-child(n+2),.print-table td:nth-child(n+2){text-align:right}
+  .print-total-wrap{width:230px;margin:17px 0 0 auto}
+  .print-total-line{display:flex;justify-content:space-between;padding:6px 2px;font-size:10px;color:#5f594e}
+  .print-grand{border-top:1px solid #b8944e;margin-top:4px;padding-top:10px;font-size:16px;color:#8a682e;font-weight:bold}
+  .print-terms{margin-top:27px;border-top:1px solid #e5ddce;padding-top:14px}
+  .print-terms h2{font:17px Georgia,serif;color:#8a682e;margin:0 0 8px}
+  .print-terms p{font-size:9px;line-height:1.7;color:#5d574d;white-space:pre-line;margin:0}
+  .print-bottom{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-top:35px}
+  .print-thanks{font:italic 12px Georgia,serif;color:#8a682e;max-width:260px}
+  .print-sign{width:180px;text-align:center;display:grid;gap:4px;font-size:9px;color:#4f493e}
+  .print-sign-line{height:35px;border-bottom:1px solid #82745a}
+  .print-sign span{color:#8a682e}
+  .print-footer{border-top:1px solid #d9cfbc;margin-top:30px;padding-top:9px;text-align:center;font-size:7px;letter-spacing:2px;color:#8a682e}
+}
+
+</style></head>
+<body>
+<header><div class="brand">STORIES BY VIVEK<small>PHOTOGRAPHY • CINEMATOGRAPHY</small></div><span class="pill">QUOTATION STUDIO</span></header>
+<main class="wrap">
+<div class="top"><div><h1>Quotation <span>Studio.</span></h1><p class="sub">Create elegant photography quotations for your clients.</p></div><button id="newQuote">＋ New Quotation</button></div>
+<nav class="tabs no-print"><button class="tab active" data-tab="quote">Create Quotation</button><button class="tab" data-tab="clients">Clients</button></nav>
+<section id="quotePanel">
+<div class="card">
+<div class="quote-head"><h2>PHOTOGRAPHY QUOTATION</h2><p>Every moment deserves a beautiful story.</p></div>
+<div class="grid">
+<div class="field"><label>Client Name</label><input id="qName" placeholder="Enter client name"></div>
+<div class="field"><label>WhatsApp Number (with country code)</label><input id="qPhone" type="tel" placeholder="e.g. 919876543210"></div>
+<div class="field"><label>Event / Function</label><input id="qEvent" placeholder="Wedding, Engagement..."></div>
+<div class="field full"><label>Event Dates</label><div id="eventDates"></div><button type="button" class="secondary no-print" id="addDate" style="margin-top:8px;align-self:flex-start">＋ Add another date</button></div>
+<div class="field full"><label>Venue / Location</label><input id="qVenue" placeholder="Event location"></div>
+</div>
+<h3>Services & Pricing</h3>
+<table><thead><tr><th>Service</th><th>Qty</th><th>Rate (₹)</th><th>Amount</th><th class="no-print"></th></tr></thead><tbody id="items"></tbody></table>
+<div class="actions no-print"><button class="secondary" id="addItem">＋ Add Service</button></div>
+<div class="field" style="margin-top:16px"><label>Terms & Conditions</label><textarea id="qTerms">Travelling expenses will be borne by the client.
+Stay / accommodation arrangements and expenses will be borne by the client.</textarea></div>
+<div class="total" id="total">Total: ₹0</div>
+<div class="actions no-print"><button id="saveClient">Save Client</button><button id="pdf" class="secondary">Download / Print PDF</button><button id="send" >Send on WhatsApp</button></div>
+<p class="muted no-print" id="status" aria-live="polite"></p>
+</div></section>
+
+<section id="printQuote" class="print-only" aria-label="Printable quotation">
+  <div class="print-topline">
+    <div>
+      <div class="print-brand">STORIES BY VIVEK</div>
+      <div class="print-tagline">PHOTOGRAPHY · CINEMATOGRAPHY</div>
+    </div>
+    <div class="print-mark">SV</div>
+  </div>
+  <div class="print-title-row">
+    <div><div class="print-eyebrow">A PERSONALIZED PROPOSAL</div><h1>Photography Quotation</h1></div>
+    <div class="print-ref"><b id="printRef">SV-QT-001</b><span id="printIssued">Date: —</span></div>
+  </div>
+  <div class="print-client-grid">
+    <div><span class="print-label">PREPARED FOR</span><strong id="printClient">Client name</strong><span id="printPhone">—</span></div>
+    <div><span class="print-label">EVENT DETAILS</span><strong id="printEvent">—</strong><span id="printDates">Event dates: —</span><span id="printVenue">Venue: —</span></div>
+  </div>
+  <table class="print-table">
+    <thead><tr><th>DESCRIPTION</th><th>QTY</th><th>RATE</th><th>AMOUNT</th></tr></thead>
+    <tbody id="printItems"></tbody>
+  </table>
+  <div class="print-total-wrap"><div class="print-total-line"><span>Subtotal</span><b id="printSubtotal">₹0</b></div><div class="print-total-line print-grand"><span>Quotation Total</span><b id="printTotal">₹0</b></div></div>
+  <div class="print-terms"><h2>Terms &amp; Conditions</h2><p id="printTerms"></p></div>
+  <div class="print-bottom">
+    <div class="print-thanks">Thank you for considering us to capture your special moments.</div>
+    <div class="print-sign"><div class="print-sign-line"></div><b>Authorized Signature</b><span>Stories by Vivek</span></div>
+  </div>
+  <div class="print-footer">STORIES BY VIVEK <span>·</span> YOUR MOMENTS, OUR STORIES</div>
+</section>
+<section id="clientsPanel" class="hidden">
+<div class="card"><div class="top"><div><h2>Client Directory</h2><p class="muted">Add, edit, delete and contact your clients.</p></div><button id="addClient">＋ Add Client</button></div>
+<div id="clientList"></div></div>
+<div class="card hidden" id="clientForm"><h3 id="formTitle">Add Client</h3><div class="grid">
+<div class="field"><label>Client Name</label><input id="cName" placeholder="Full name"></div>
+<div class="field"><label>WhatsApp Number</label><input id="cPhone" type="tel" placeholder="919876543210"></div>
+<div class="field full"><label>Notes</label><textarea id="cNotes" placeholder="Optional notes"></textarea></div></div>
+<div class="actions"><button id="saveContact">Save</button><button class="secondary" id="cancelContact">Cancel</button></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let clients=JSON.parse(localStorage.getItem('sbv_clients')||'[]'),editing=null;
+function persist(){localStorage.setItem('sbv_clients',JSON.stringify(clients));renderClients()}
+function phoneClean(v){return v.replace(/\D/g,'')}
+function switchTab(t){$('quotePanel').classList.toggle('hidden',t!=='quote');$('clientsPanel').classList.toggle('hidden',t!=='clients');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='clients')renderClients()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function addRow(name='',qty=1,rate=0){let tr=document.createElement('tr');tr.innerHTML=`<td><input class="svc" aria-label="Service" placeholder="e.g. Candid Photography"></td><td><input class="qty" type="number" min="0" value="${qty}"></td><td><input class="rate" type="number" min="0" value="${rate}"></td><td class="amt">₹0</td><td class="no-print"><button class="danger remove" type="button">×</button></td>`;tr.querySelector('.svc').value=name;tr.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));tr.querySelector('.remove').onclick=()=>{tr.remove();calc()};$('items').appendChild(tr);calc()}
+function calc(){let total=0;document.querySelectorAll('#items tr').forEach(tr=>{let q=+tr.querySelector('.qty').value||0,r=+tr.querySelector('.rate').value||0,a=q*r;total+=a;tr.querySelector('.amt').textContent='₹'+a.toLocaleString('en-IN')});$('total').textContent='Total: ₹'+total.toLocaleString('en-IN');return total}
+function addDateRow(value=''){let row=document.createElement('div');row.className='date-row';row.style.cssText='display:flex;gap:8px;margin:0 0 8px';let input=document.createElement('input');input.type='date';input.className='event-date';input.value=value;input.style.flex='1';let remove=document.createElement('button');remove.type='button';remove.className='danger no-print';remove.textContent='×';remove.title='Remove date';remove.onclick=()=>{row.remove();if(!$('eventDates').children.length)addDateRow();};row.append(input,remove);$('eventDates').append(row)}
+function quoteData(){return {name:$('qName').value.trim(),phone:$('qPhone').value.trim(),event:$('qEvent').value.trim(),dates:[...document.querySelectorAll('.event-date')].map(x=>x.value).filter(Boolean),venue:$('qVenue').value.trim(),terms:$('qTerms').value,items:[...document.querySelectorAll('#items tr')].map(tr=>({service:tr.querySelector('.svc').value,qty:+tr.querySelector('.qty').value||0,rate:+tr.querySelector('.rate').value||0}))}}
+function saveCurrent(){let q=quoteData();if(!q.name||!q.phone){$('status').textContent='Please enter client name and WhatsApp number.';return false}let p=phoneClean(q.phone);if(p.length<10){$('status').textContent='Please enter a valid phone number.';return false}let idx=clients.findIndex(c=>phoneClean(c.phone)===p);let obj={name:q.name,phone:q.phone,notes:q.event+(q.dates.length?' • '+q.dates.join(', '):'')};if(idx>=0)clients[idx]={...clients[idx],...obj};else clients.unshift(obj);persist();$('status').textContent='Client saved on this device.';return true}
+function renderClients(){let host=$('clientList');host.innerHTML='';if(!clients.length){host.innerHTML='<div class="empty">No clients yet. Add your first client.</div>';return}clients.forEach((c,i)=>{let el=document.createElement('div');el.className='client';let info=document.createElement('div');let strong=document.createElement('strong');strong.textContent=c.name;let small=document.createElement('span');small.className='muted';small.textContent=c.phone+(c.notes?' • '+c.notes:'');info.append(strong,small);let actions=document.createElement('div');actions.className='actions';let wa=document.createElement('button');wa.textContent='WhatsApp';wa.onclick=()=>window.open('https://wa.me/'+phoneClean(c.phone),'_blank');let edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>openEdit(i);let del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this client?')){clients.splice(i,1);persist()}};actions.append(wa,edit,del);el.append(info,actions);host.append(el)})}
+function openEdit(i=null){editing=i;$('clientForm').classList.remove('hidden');$('formTitle').textContent=i===null?'Add Client':'Edit Client';let c=i===null?{name:'',phone:'',notes:''}:clients[i];$('cName').value=c.name;$('cPhone').value=c.phone;$('cNotes').value=c.notes||''}
+$('addClient').onclick=()=>openEdit();$('cancelContact').onclick=()=>$('clientForm').classList.add('hidden');
+$('saveContact').onclick=()=>{let name=$('cName').value.trim(),phone=$('cPhone').value.trim();if(!name||phoneClean(phone).length<10){alert('Enter a client name and valid phone number.');return}let obj={name,phone,notes:$('cNotes').value.trim()};if(editing===null)clients.unshift(obj);else clients[editing]=obj;persist();$('clientForm').classList.add('hidden')};
+$('addItem').onclick=()=>addRow();$('newQuote').onclick=()=>{['qName','qPhone','qEvent','qVenue'].forEach(id=>$(id).value='');$('eventDates').innerHTML='';addDateRow();$('items').innerHTML='';addRow();$('status').textContent='New quotation started.';switchTab('quote')};
+$('addDate').onclick=()=>addDateRow();
+$('saveClient').onclick=saveCurrent;
+$('eventDates').addEventListener('change',()=>{let dates=[...document.querySelectorAll('.event-date')].map(x=>x.value).filter(Boolean);$('pEventDates')?.remove();$('peventdate').textContent='Dates: '+(dates.length?dates.join(', '):'-')});
+
+function formatDate(v){if(!v)return '—';let d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})}
+function buildPrintQuote(){
+  const q=quoteData(), total=calc(), issued=new Date();
+  const ref='SV-QT-'+issued.getFullYear()+'-'+String(issued.getTime()).slice(-6);
+  $('printRef').textContent=ref;
+  $('printIssued').textContent='Issued: '+issued.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  $('printClient').textContent=q.name||'Client name';
+  $('printPhone').textContent=q.phone?'WhatsApp: '+q.phone:'WhatsApp: —';
+  $('printEvent').textContent=q.event||'Event details';
+  $('printDates').textContent='Event dates: '+(q.dates.length?q.dates.map(formatDate).join(' · '):'—');
+  $('printVenue').textContent='Venue: '+(q.venue||'—');
+  const rows=q.items.filter(x=>x.service||x.rate||x.qty);
+  $('printItems').innerHTML=rows.length?rows.map(x=>`<tr><td>${escapePrint(x.service||'Photography service')}</td><td>${x.qty}</td><td>${printMoney(x.rate)}</td><td>${printMoney(x.qty*x.rate)}</td></tr>`).join(''):'<tr><td>Photography services</td><td>—</td><td>—</td><td>₹0</td></tr>';
+  $('printSubtotal').textContent=printMoney(total);
+  $('printTotal').textContent=printMoney(total);
+  $('printTerms').textContent=q.terms||'—';
+}
+function printMoney(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
+function escapePrint(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('pdf').onclick=()=>{buildPrintQuote();window.print()};
+
+$('send').onclick=()=>{let q=quoteData();if(!q.name||phoneClean(q.phone).length<10){$('status').textContent='Enter client name and valid WhatsApp number first.';return}let lines=['*STORIES BY VIVEK*','*PHOTOGRAPHY QUOTATION*','',`Client: ${q.name}`,`Event: ${q.event||'-'}`,`Event dates: ${q.dates.length?q.dates.join(', '):'-'}`,`Venue: ${q.venue||'-'}`,'','*Services:*'];q.items.forEach(x=>lines.push(`${x.service||'Service'} — ${x.qty} x ₹${x.rate} = ₹${x.qty*x.rate}`));lines.push('',`*TOTAL: ₹${calc().toLocaleString('en-IN')}*`,'',`Terms: ${q.terms}`,'','Thank you for considering Stories by Vivek!');window.open('https://wa.me/'+phoneClean(q.phone)+'?text='+encodeURIComponent(lines.join('\n')),'_blank')};
+addDateRow();addRow('Traditional Photography',1,0);addRow('Traditional Videography',1,0);renderClients();
+</script></body></html>
